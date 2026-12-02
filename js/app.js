@@ -7,6 +7,25 @@ const A = window.AURORA;
 const body = document.body;
 const base = body.dataset.base || '';
 const page = body.dataset.page || 'home';
+/* Direcciones de cada página. En el sitio publicado (Jekyll) se usan URLs en español:
+   auroraresearch.cl/personas/, /investigacion/, /proyectos/<id>/ ... */
+const pretty = body.dataset.urls === 'pretty';
+const ROUTES = {
+  home:     ['', 'index.html'],
+  about:    ['acerca/', 'about.html'],
+  research: ['investigacion/', 'research.html'],
+  learn:    ['aprende/', 'learn.html'],
+  people:   ['personas/', 'people.html'],
+  notes:    ['bitacora/', 'lab-notes.html'],
+  pubs:     ['publicaciones/', 'publications.html'],
+  join:     ['sumate/', 'join.html'],
+  contact:  ['contacto/', 'contact.html']
+};
+const U = (key, id) => {
+  if (key === 'project') return base + (pretty ? `proyectos/${id}/` : `projects/${id}.html`);
+  if (key === 'person')  return base + (pretty ? `personas/${id}/` : `people/${id}.html`);
+  return base + ROUTES[key][pretty ? 0 : 1];
+};
 
 /* ---------- Preferencias (idioma y tema) ---------- */
 const store = {
@@ -26,7 +45,7 @@ const UI = {
   learn:{en:'Learn',es:'Aprende'}, people:{en:'People',es:'Personas'}, notes:{en:'Lab Notes',es:'Lab Notes'},
   join:{en:'Join Us',es:'Súmate'}, pubs:{en:'Publications',es:'Publicaciones'}, contact:{en:'Contact',es:'Contacto'},
   menu:{en:'Menu',es:'Menú'}, night:{en:'Night Lab',es:'Night Lab'}, light:{en:'Light',es:'Claro'},
-  heroLabel:{en:'Independent research initiative — Est. 2026',es:'Iniciativa independiente de investigación — Est. 2026'},
+  heroLabel:{en:'Independent research initiative',es:'Iniciativa independiente de investigación'},
   heroTitle:{en:'Curiosity is where everything begins.',es:'La curiosidad es donde todo comienza.'},
   heroDesc:{en:'Exploring the intersection of robotics, science, design and human creativity.',es:'Exploramos la intersección entre la robótica, la ciencia, el diseño y la creatividad humana.'},
   ctaResearch:{en:'Explore our research',es:'Explora nuestra investigación'}, ctaTeam:{en:'Meet our team',es:'Conoce al equipo'},
@@ -74,17 +93,17 @@ const status = s => `<span class="status" data-s="${esc(s)}">${esc(L(A.statuses[
 const list = arr => `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
 
 /* ---------- Header y footer ---------- */
-const NAV = [['home','index.html'],['about','about.html'],['research','research.html'],['learn','learn.html'],['people','people.html'],['notes','lab-notes.html'],['pubs','publications.html'],['join','join.html']];
+const NAV = ['home','about','research','learn','people','notes','pubs','join'];
 const current = {project:'research', person:'people', contact:'join', publications:'pubs'}[page] || page;
 
 function renderChrome(){
   const h = document.getElementById('site-header');
   h.className = 'site-header';
   h.innerHTML = `<div class="wrap nav">
-    <a class="brand" href="${base}index.html" aria-label="Aurora Research Initiative — ${esc(t('home'))}">
+    <a class="brand" href="${U('home')}" aria-label="Aurora Research Initiative — ${esc(t('home'))}">
       <img class="logo-day" src="${base}img/aurora-simbolo.png" alt="" width="54" height="34"><img class="logo-night" src="${base}img/aurora-simbolo-night.png" alt="" width="54" height="34">
       <span><b>Aurora</b><small>Research Initiative</small></span></a>
-    <ul class="menu" id="menu">${NAV.map(([k,href]) => `<li><a href="${base}${href}"${k===current?' aria-current="page"':''}>${esc(t(k))}</a></li>`).join('')}</ul>
+    <ul class="menu" id="menu">${NAV.map(k => `<li><a href="${U(k)}"${k===current?' aria-current="page"':''}>${esc(t(k))}</a></li>`).join('')}</ul>
     <div class="toggles">
       <button class="tgl" id="tgl-lang" aria-label="Language / Idioma">${lang === 'en' ? 'ES' : 'EN'}</button>
       <button class="tgl" id="tgl-theme" aria-label="Light / Night Lab" aria-pressed="${theme==='night'}">${theme === 'night' ? '☀<span class="tl"> ' + esc(t('light')) + '</span>' : '☾<span class="tl"> ' + esc(t('night')) + '</span>'}</button>
@@ -103,7 +122,7 @@ function renderChrome(){
       <div><img class="logo-day" src="${base}img/aurora-logo.png" alt="Aurora Research" style="width:92px"><img class="logo-night" src="${base}img/aurora-logo-night.png" alt="Aurora Research" style="width:92px">
         <p class="fname">${esc(A.site.name)}</p><p class="muted">${esc(L(A.site.slogan))}</p></div>
       <div><h4>${lang==='es'?'Explorar':'Explore'}</h4><ul>
-        ${[['about','about.html'],['research','research.html'],['learn','learn.html'],['people','people.html'],['notes','lab-notes.html'],['pubs','publications.html'],['contact','contact.html']].map(([k,hf]) => `<li><a href="${base}${hf}">${esc(t(k))}</a></li>`).join('')}
+        ${['about','research','learn','people','notes','pubs','contact'].map(k => `<li><a href="${U(k)}">${esc(t(k))}</a></li>`).join('')}
       </ul></div>
       <div><h4>${lang==='es'?'Contacto':'Contact'}</h4><ul>
         <li>${esc(A.site.city)}</li>
@@ -117,14 +136,14 @@ function renderChrome(){
 function applyTheme(){ document.documentElement.dataset.theme = theme; }
 
 /* ---------- Bloques reutilizables ---------- */
-const projectCard = p => `<a class="project reveal" href="${base}projects/${esc(p.id)}.html">
+const projectCard = p => `<a class="project reveal" href="${U('project', esc(p.id))}">
   ${ph(p.image, t('photoOf') + L(p.title))}
   <div><div class="meta">${status(p.status)}<span class="label">${esc(p.areas.map(areaName).join(' · '))} · ${esc(p.year)}</span></div>
   <h3>${esc(L(p.title))}</h3><p class="muted" style="margin:0 0 8px">${esc(L(p.summary))}</p>
   <span class="who">${esc(t('team'))}: ${esc(p.members.map(personName).join(', '))}</span></div></a>`;
 
-const cutPh = p => `<div class="ph cut"><img class="cut-orig" src="${esc(base+p.photo)}" alt="" loading="lazy"><img class="cut-img" src="${esc(base+p.cutout)}" alt="${esc(p.name)}" loading="lazy"></div>`;
-const personCard = (p, cut) => `<a class="person reveal" href="${base}people/${esc(p.id)}.html">
+const cutPh = p => `<div class="ph cut"><img class="cut-orig" src="${esc(base+p.photo)}" alt="" loading="lazy"><span class="cut-tint"></span><img class="cut-img" src="${esc(base+p.cutout)}" alt="${esc(p.name)}" loading="lazy"></div>`;
+const personCard = (p, cut) => `<a class="person reveal" href="${U('person', esc(p.id))}">
   ${cut && p.cutout && p.photo ? cutPh(p) : ph(p.photo, t('photoOf') + p.name)}
   <div><h3>${esc(p.name)}</h3><div class="role">${esc(L(p.role))}</div>
   ${has(p.study) ? `<p class="muted" style="margin:6px 0 0;font-size:.92rem">${esc(L(p.study))}</p>` : ''}</div></a>`;
@@ -175,17 +194,17 @@ home(){
   <section class="section"><div class="wrap">
     ${shead('01', 'Aurora', es ? 'Aurora es:' : 'Aurora is:')}
     <div class="pillars">
-      <a class="pillar reveal" href="research.html"><span class="n">01 /</span><h3>${esc(t('explore'))}</h3><p>${esc(t('exploreD'))}</p><span class="go">${esc(t('research'))} →</span></a>
-      <a class="pillar reveal" href="learn.html"><span class="n">02 /</span><h3>${esc(t('create'))}</h3><p>${esc(t('createD'))}</p><span class="go">${esc(t('learn'))} →</span></a>
-      <a class="pillar reveal" href="lab-notes.html"><span class="n">03 /</span><h3>${esc(t('share'))}</h3><p>${esc(t('shareD'))}</p><span class="go">${esc(t('notes'))} →</span></a>
+      <a class="pillar reveal" href="${U('research')}"><span class="n">01 /</span><h3>${esc(t('explore'))}</h3><p>${esc(t('exploreD'))}</p><span class="go">${esc(t('research'))} →</span></a>
+      <a class="pillar reveal" href="${U('learn')}"><span class="n">02 /</span><h3>${esc(t('create'))}</h3><p>${esc(t('createD'))}</p><span class="go">${esc(t('learn'))} →</span></a>
+      <a class="pillar reveal" href="${U('notes')}"><span class="n">03 /</span><h3>${esc(t('share'))}</h3><p>${esc(t('shareD'))}</p><span class="go">${esc(t('notes'))} →</span></a>
     </div>
   </div></section>
 
   <section class="section"><div class="wrap">
-    ${shead('02', t('notes'), es ? 'Bitácora auroréstica' : 'The Aurora logbook', `<a class="textlink" href="lab-notes.html">${esc(t('allNotes'))} →</a>`)}
+    ${shead('02', t('notes'), es ? 'Bitácora auroréstica' : 'The Aurora logbook', `<a class="textlink" href="${U('notes')}">${esc(t('allNotes'))} →</a>`)}
     <div class="latest">
       ${ph(A.homePhotos.big, es?'El equipo de Aurora':'The Aurora team', 'big reveal')}
-      ${ns.slice(0,2).map(n => `<a class="note-teaser reveal" href="lab-notes.html#${esc(n.id)}"><span class="label">${esc(fmtDate(n.date))} · ${esc(L(A.noteCategories[n.category]))}</span><h3>${esc(L(n.title))}</h3><p>${esc(L(n.body))}</p></a>`).join('')}
+      ${ns.slice(0,2).map(n => `<a class="note-teaser reveal" href="${U('notes')}#${esc(n.id)}"><span class="label">${esc(fmtDate(n.date))} · ${esc(L(A.noteCategories[n.category]))}</span><h3>${esc(L(n.title))}</h3><p>${esc(L(n.body))}</p></a>`).join('')}
       ${ph(A.homePhotos.small1, es?'Fabricando':'Fabricating', 'small reveal')}
       ${ph(A.homePhotos.small2, es?'Moldes':'Molds', 'small reveal')}
     </div>
@@ -197,7 +216,7 @@ home(){
   </div></section>
 
   <section class="section"><div class="wrap">
-    ${shead('04', t('people'), t('mindsTitle'), `<a class="textlink" href="people.html">${esc(t('people'))} →</a>`)}
+    ${shead('04', t('people'), t('mindsTitle'), `<a class="textlink" href="${U('people')}">${esc(t('people'))} →</a>`)}
     ${teamGrid(true)}
   </div></section>
 
@@ -245,7 +264,7 @@ about(){
         <p>I want to build a space where they feel safe to ask questions and take their first steps without fear, where learning means experimenting, and where curiosity can become knowledge.</p>
         <p>Because there is still so much to explore.”</p>`}
       </blockquote>
-      <figcaption><a href="people/carolina-silva.html"><strong>Carolina Silva</strong></a><span class="label">Founder &amp; Research Lead</span></figcaption>
+      <figcaption><a href="${U('person', 'carolina-silva')}"><strong>Carolina Silva</strong></a><span class="label">Founder &amp; Research Lead</span></figcaption>
     </figure>
   </div></section>
 
@@ -296,14 +315,14 @@ project(){
   const blk = (label, html) => `<div class="block split reveal"><span class="label">${num()} — ${esc(label)}</span><div class="prose">${html}</div></div>`;
   return `
   <section class="page-head"><div class="wrap">
-    <a class="textlink" href="../research.html">← ${esc(t('research'))}</a>
+    <a class="textlink" href="${U('research')}">← ${esc(t('research'))}</a>
     <h1 style="margin-top:22px">${esc(L(p.title))}</h1>
     ${has(p.question) ? `<p class="question">${esc(L(p.question))}</p>` : ''}
     <dl class="facts">
       <div><dt>${esc(t('status'))}</dt><dd>${status(p.status)}</dd></div>
       <div><dt>${esc(t('area'))}</dt><dd>${esc(p.areas.map(areaName).join(', '))}</dd></div>
       <div><dt>${esc(t('year'))}</dt><dd>${esc(p.year)}</dd></div>
-      <div><dt>${esc(t('team'))}</dt><dd>${p.members.map(m => `<a href="../people/${esc(m)}.html">${esc(personName(m))}</a>`).join(', ')}</dd></div>
+      <div><dt>${esc(t('team'))}</dt><dd>${p.members.map(m => `<a href="${U('person', esc(m))}">${esc(personName(m))}</a>`).join(', ')}</dd></div>
     </dl>
     ${ph(p.image, t('photoOf') + L(p.title), 'hero-img')}
   </div></section>
@@ -340,7 +359,7 @@ person(){
   const links = [...(p.linkedin ? [{label:'LinkedIn', url:p.linkedin}] : []), ...(p.links || [])];
   return `
   <section class="page-head"><div class="wrap">
-    <a class="textlink" href="../people.html">← ${esc(t('people'))}</a>
+    <a class="textlink" href="${U('people')}">← ${esc(t('people'))}</a>
     <div class="hero-grid" style="margin-top:30px;align-items:start">
       <div><span class="label">${esc(L(p.role))}</span><h1>${esc(p.name)}</h1>${has(p.study) ? `<p style="margin-top:-6px">${esc(L(p.study))}</p>` : ''}
         ${links.length ? `<div class="btns" style="margin-top:20px">${links.map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : ''}</div>
@@ -408,7 +427,7 @@ notfound(){
   const es = lang === 'es';
   return `<section class="page-head" style="min-height:60vh;display:grid;align-content:center"><div class="wrap">
     <span class="label">404</span><h1>${es ? 'Esta página no existe (todavía).' : 'This page does not exist (yet).'}</h1>
-    <div class="btns"><a class="btn" href="${base}index.html">${esc(t('home'))}</a></div></div></section>`;
+    <div class="btns"><a class="btn" href="${U('home')}">${esc(t('home'))}</a></div></div></section>`;
 },
 
 learn(){

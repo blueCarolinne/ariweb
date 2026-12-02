@@ -79,9 +79,7 @@ window.AURORA = {
       // fabrication, prototypes, experiments, results, limitations, future
       summary: { en: "", es: "" },
       publications: [],
-      references: [
-        { text: "Soft Robotics Toolkit — Harvard Biodesign Lab", url: "https://softroboticstoolkit.com" }
-      ],
+      references: [],
       files: []
     }
   ],
@@ -97,7 +95,8 @@ window.AURORA = {
       role: { en: "Founder · Research Lead", es: "Fundadora · Líder de investigación" },
       founder: true,
       study: { en: "PhD Candidate in Mechanical Engineering, Universidad de Chile", es: "PhD (c) en Ingeniería Mecánica, Universidad de Chile" },
-      photo: "img/web/caro-2.jpg",
+      photo: "img/web/caro-f.jpg",
+      cutout: "img/web/caro-f-nbg.webp",   // foto sin fondo (portada)
       // bio: cada elemento de la lista es un párrafo
       bio: {
         es: [
@@ -128,7 +127,8 @@ window.AURORA = {
       group: "current",
       name: "Loreto García",
       role: { en: "Research Team Member", es: "Integrante del equipo de investigación" },
-      photo: "img/web/loreto-b.jpg",
+      photo: "img/web/loreto-a.jpg",
+      cutout: "img/web/loreto-nbg.webp",
       study: { en: "Bioinformatics student, Universidad de Chile", es: "Estudiante de Bioinformática, Universidad de Chile" },
       bio: { en: "", es: "" },     // EDITA
       linkedin: "",   // EDITA: enlace a su perfil de LinkedIn
@@ -139,9 +139,10 @@ window.AURORA = {
       name: "Manuela Maruri",
       role: { en: "Research Team Member", es: "Integrante del equipo de investigación" },
       photo: "img/web/manu.jpg",
+      cutout: "img/web/manu-nbg.webp",
       study: { en: "Mechanical Engineering student, Universidad de Chile", es: "Estudiante de Ingeniería Mecánica, Universidad de Chile" },
       bio: { en: "", es: "" },     // EDITA
-      linkedin: "",   // EDITA: enlace a su perfil de LinkedIn
+      linkedin: "https://www.linkedin.com/in/manuela-maruri-behrens-3a5014380",   // EDITA: enlace a su perfil de LinkedIn
     },
     {
       id: "constanza-azocar",
@@ -149,6 +150,7 @@ window.AURORA = {
       name: "Constanza Azócar",
       role: { en: "Research Team Member", es: "Integrante del equipo de investigación" },
       photo: "img/web/coni.jpg",
+      cutout: "img/web/coni-nbg.webp",
       study: { en: "Mechanical Engineering student, Universidad de Chile", es: "Estudiante de Ingeniería Mecánica, Universidad de Chile" },
       bio: { en: "", es: "" },     // EDITA
       linkedin: "",   // EDITA: enlace a su perfil de LinkedIn

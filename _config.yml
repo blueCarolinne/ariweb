@@ -11,6 +11,7 @@ lang: en
 
 plugins:
   - jekyll-sitemap
+  - jekyll-redirect-from
 
 exclude:
   - README.md

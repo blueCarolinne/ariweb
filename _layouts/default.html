@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
 <script>try{var t=localStorage.getItem('aurora-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
-<body data-page="{{ page.page_id | default: 'home' }}" data-base="{{ '/' | relative_url }}"{% if page.item_id %} data-id="{{ page.item_id }}"{% endif %}>
+<body data-urls="pretty" data-page="{{ page.page_id | default: 'home' }}" data-base="{{ '/' | relative_url }}"{% if page.item_id %} data-id="{{ page.item_id }}"{% endif %}>
 <a class="sr-only" href="#app">Skip to content</a>
 <header id="site-header"></header>
 <main id="app"><noscript><div class="wrap" style="padding:80px 0"><h1>{{ site.title }}</h1><p>Where science meets imagination. Please enable JavaScript to view this site.</p></div></noscript></main>

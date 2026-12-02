@@ -150,12 +150,11 @@ const personCard = (p, cut) => `<a class="person reveal" href="${U('person', esc
 
 /* Equipo: primero las integrantes, luego la fundadora centrada en la fila siguiente */
 const teamGrid = (cut) => {
+  // Una sola fila. Inicio: integrantes y luego la fundadora. Personas: la fundadora primero.
   const cur = A.people.filter(p => p.group === 'current');
   const members = cur.filter(p => !p.founder), founders = cur.filter(p => p.founder);
-  const card = p => personCard(p, cut);
-  if (cut) return `<div class="people team four">${members.concat(founders).map(card).join('')}</div>`;   // inicio: las 4 en una fila
-  return `<div class="people team">${members.map(card).join('')}</div>
-    ${founders.length ? `<div class="people team founders">${founders.map(card).join('')}</div>` : ''}`;
+  const list = cut ? members.concat(founders) : founders.concat(members);
+  return `<div class="people team four">${list.map(p => personCard(p, cut)).join('')}</div>`;
 };
 
 const noteItem = n => `<article class="note reveal" id="${esc(n.id)}">

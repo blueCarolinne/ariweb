@@ -551,6 +551,8 @@ function serifize(root){
   const toSoft = part => { const [w1, w2] = part.split(' '), cap = w => w[0] === w[0].toUpperCase();
     return (cap(w1) ? 'Soft' : 'soft') + ' ' + (cap(w2) ? 'Robotics' : 'robotics'); };
   nodes.forEach(n => {
+    // Se quita el artículo: "la robótica blanda" → "soft robotics" ("La …" → "Soft …")
+    n.nodeValue = n.nodeValue.replace(/(^|[^\p{L}])(la) (rob[oó]tica blanda)/giu, (m, pre, art, rb) => pre + (art[0] === 'L' ? rb[0].toUpperCase() + rb.slice(1) : rb));
     // Títulos, subtítulos y etiquetas: solo se cambia el texto, con la tipografía original
     const inPara = n.parentElement.closest('p,li,blockquote') && !n.parentElement.closest('h1,h2,h3,h4,h5,h6,.label,.hero-tags');
     if (!inPara) { n.nodeValue = n.nodeValue.replace(RB, toSoft); return; }

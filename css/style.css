@@ -443,3 +443,6 @@ a.space:hover .space-name{color:var(--accent)}
 :root[data-theme="night"] .band.soft{background:#353020;color:#F6F0D6}
 :root[data-theme="night"] .band.soft .label,:root[data-theme="night"] .band.soft .muted{color:#D8CC9C}
 .this-is p{font-family:"Bodoni Moda",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em}
+
+/* soft robotics (Bodoni) en negrita */
+.rb{font-weight:600}

@@ -7,7 +7,7 @@ description: >-
   science, design and creativity. Santiago, Chile. Est. 2026.
 url: "https://auroraresearch.cl"
 baseurl: ""
-lang: en
+lang: es
 
 plugins:
   - jekyll-sitemap

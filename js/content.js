@@ -40,7 +40,7 @@ window.AURORA = {
       desc: { en: "Soft forms and behaviours explored through pieces and installations.",
               es: "Formas y comportamientos blandos explorados en piezas e instalaciones." } },
     { id: "scientific-education", active: true,
-      name: { en: "Scientific Education", es: "Educación científica" },
+      name: { en: "STEAM Education", es: "Educación STEAM" },
       desc: { en: "Soft robotics as a hands-on entry point to engineering and research.",
               es: "La robótica blanda como puerta de entrada práctica a la ingeniería y la investigación." } },
     { id: "tactile-interfaces", active: false, name: { en: "Tactile Interfaces", es: "Interfaces táctiles" } },

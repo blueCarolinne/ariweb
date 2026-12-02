@@ -47,7 +47,7 @@ const UI = {
   menu:{en:'Menu',es:'Menú'}, night:{en:'Night Lab',es:'Night Lab'}, light:{en:'Light',es:'Claro'},
   heroLabel:{en:'Independent research initiative',es:'Iniciativa independiente de investigación'},
   heroTitle:{en:'Curiosity is where everything begins.',es:'La curiosidad es donde todo comienza.'},
-  heroDesc:{en:'Exploring the intersection of robotics, science, design and human creativity.',es:'Exploramos la intersección entre la robótica, la ciencia, el diseño y la creatividad humana.'},
+  heroDesc:{en:'Aurora is a soft robotics research space that brings together design, creative ideas and experimentation. The initiative welcomes students who, from their first encounters with the field, progressively take part in research projects through reading scientific papers, prototyping and experiments.',es:'Aurora es un espacio de investigación en robótica blanda que combina el diseño, las ideas creativas y la experimentación. La iniciativa integra a estudiantes que, desde sus primeros acercamientos a esta disciplina, participan progresivamente en proyectos de investigación, a través de lecturas de artículos científicos, prototipos y experimentos.'},
   ctaResearch:{en:'Explore our research',es:'Explora nuestra investigación'}, ctaTeam:{en:'Meet our team',es:'Conoce al equipo'},
   pillarsTitle:{en:'Research. Create. Share.',es:'Investigar. Crear. Compartir.'},
   explore:{en:'Explore',es:'Explorar'}, create:{en:'Create',es:'Crear'}, share:{en:'Share',es:'Compartir'},
@@ -60,8 +60,8 @@ const UI = {
   allNotes:{en:'All lab notes',es:'Todas las notas'},
   learnTitle:{en:'Learn with Aurora',es:'Aprende con Aurora'},
   soon:{en:'Coming soon.',es:'Muy pronto.'},
-  learnDesc:{en:'Open tutorials on soft robotics, silicone fabrication and experimentation — written from what we learn in the lab.',es:'Tutoriales abiertos de robótica blanda, fabricación en silicona y experimentación, escritos a partir de lo que aprendemos en el laboratorio.'},
-  mindsTitle:{en:'Meet the curious minds',es:'Conoce a las mentes curiosas'},
+  learnDesc:{en:'Open tutorials on soft robotics.',es:'Tutoriales abiertos de robótica blanda.'},
+  mindsTitle:{en:'The team',es:'El equipo'},
   joinTitle:{en:'Join the exploration',es:'Súmate a la exploración'},
   joinDesc:{en:'Students, researchers and institutions who want to learn, collaborate or build something together are welcome.',es:'Estudiantes, investigadores e instituciones que quieran aprender, colaborar o construir algo juntos son bienvenidos.'},
   joinCta:{en:'Join Aurora',es:'Súmate a Aurora'},
@@ -177,7 +177,7 @@ home(){
       <span class="label">${esc(t('heroLabel'))}</span>
       <h1>${es ? 'Materializando la curiosidad.' : 'Materializing curiosity.'}</h1>
       <p class="lead">${esc(t('heroDesc'))}</p>
-      <div class="hero-tags">${(es ? ['Soft robotics','Aprendiendo haciendo','Lectura de papers','Creatividad','Bioinspiración','Curiosidad científica'] : ['Soft robotics','Learning by doing','Reading papers','Creativity','Bioinspiration','Scientific curiosity']).map(x => `<span>${esc(x)}</span>`).join('')}</div>
+      <div class="hero-tags">${(es ? ['Soft robotics','Aprendiendo haciendo','Curiosidad científica','Bioinspiración'] : ['Soft robotics','Learning by doing','Scientific curiosity','Bioinspiration']).map(x => `<span>${esc(x)}</span>`).join('')}</div>
     </div>
     <div class="hero-visual">
       <div class="aurora"><i></i><i></i></div>
@@ -192,7 +192,7 @@ home(){
   </div></section>
 
   <section class="section"><div class="wrap">
-    <div class="shead"><div><h2>${es ? 'Aurora es:' : 'Aurora is:'}</h2></div></div>
+    <div class="shead"><div><h2 class="h-small">${es ? 'Aurora es:' : 'Aurora is:'}</h2></div></div>
     <div class="pillars">
       <a class="pillar reveal" href="${U('research')}"><span class="n">01 /</span><h3>${esc(t('explore'))}</h3><p>${esc(t('exploreD'))}</p><span class="go">${esc(t('research'))} →</span></a>
       <a class="pillar reveal" href="${U('learn')}"><span class="n">02 /</span><h3>${esc(t('create'))}</h3><p>${esc(t('createD'))}</p><span class="go">${esc(t('learn'))} →</span></a>
@@ -221,7 +221,7 @@ home(){
   </div></section>
 
   <section class="section"><div class="wrap">
-    ${shead('04', es ? 'Espacios' : 'Spaces', es ? 'Espacios donde Aurora puede experimentar' : 'Spaces where Aurora can experiment')}
+    ${shead('04', es ? 'Espacios' : 'Spaces', es ? 'Espacios donde Aurora puede experimentar' : 'Spaces where Aurora can experiment', '', es ? 'Muchas gracias por su colaboración.' : 'Thank you so much for your collaboration.')}
     <div class="spaces">${A.spaces.map(x => `<div class="space reveal"><span class="space-name">${esc(x.name)}</span><span class="muted">${esc(x.full)}</span></div>`).join('')}</div>
   </div></section>`;
 },
@@ -239,7 +239,7 @@ about(){
     ${S(es?'Qué es Aurora':'What is Aurora', es ? `
       <p>Aurora Research Initiative es una iniciativa independiente de investigación, experimentación tecnológica y formación científica, fundada en Santiago de Chile en 2026.</p>
       <p>Exploramos la intersección entre la ingeniería, la robótica, el diseño y la creatividad, con especial interés en la robótica blanda y las interfaces de interacción física.</p>
-      <p>Además, buscamos formar nuevas generaciones de investigadores y compartir conocimiento a través de la experimentación, la mentoría y el aprendizaje práctico.</p>` : `
+      <p>Además, en búsqueda de formar nuevas generaciones de investigadores y compartir conocimiento a través de la experimentación, la mentoría y el aprendizaje práctico.</p>` : `
       <p>Aurora Research Initiative is an independent initiative for research, technological experimentation and scientific training, founded in Santiago, Chile, in 2026.</p>
       <p>We explore the intersection of engineering, robotics, design and creativity, with a special interest in soft robotics and physical interaction interfaces.</p>
       <p>We also aim to train new generations of researchers and to share knowledge through experimentation, mentoring and hands-on learning.</p>`)}
@@ -342,7 +342,6 @@ people(){
   <section class="page-head"><div class="wrap">
     <span class="label">${esc(t('people'))}</span>
     <h1>${es ? 'Las personas que hacen posible Aurora.' : 'The people who make Aurora possible.'}</h1>
-    <p class="lead">${es ? 'Un equipo pequeño que aprende investigando.' : 'A small team that learns by doing research.'}</p>
   </div></section>
   <section><div class="wrap">
     ${groups.map(([g,label]) => { const ms = A.people.filter(p => p.group === g); return ms.length ? `<div class="block"><span class="label">${esc(label)}</span><div style="margin-top:24px">${g === 'current' ? teamGrid() : `<div class="people">${ms.map(personCard).join('')}</div>`}</div></div>` : ''; }).join('')}
@@ -445,7 +444,7 @@ join(){
   <section class="page-head" style="min-height:55vh;display:grid;align-content:center"><div class="wrap">
     <span class="label">${esc(t('join'))}</span>
     ${open.length ? open.map(o => `<h2 style="margin-top:16px">${esc(L(o.title))}</h2><p class="lead">${esc(L(o.desc))}</p>`).join('')
-      : `<h1 style="max-width:22ch">${es ? 'Actualmente las convocatorias se encuentran cerradas.' : 'Applications are currently closed.'}</h1>`}
+      : `<p class="lead" style="margin-top:18px;max-width:52ch">${es ? 'Gracias por tu interés en formar parte de Aurora. Por el momento, las convocatorias se encuentran cerradas. Las próximas oportunidades se anunciarán en este espacio.' : 'Thank you for your interest in joining Aurora. Calls are currently closed. Upcoming opportunities will be announced here.'}</p>`}
   </div></section>`;
 },
 

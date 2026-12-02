@@ -1,0 +1,19 @@
+# ------------------------------------------------------------
+# Aurora Research Initiative — configuración de Jekyll
+# ------------------------------------------------------------
+title: Aurora Research Initiative
+description: >-
+  Aurora Research Initiative — an independent research initiative in soft robotics,
+  science, design and creativity. Santiago, Chile. Est. 2026.
+url: "https://auroraresearch.cl"
+baseurl: ""
+lang: en
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

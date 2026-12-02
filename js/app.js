@@ -192,7 +192,7 @@ home(){
   </div></section>
 
   <section class="section"><div class="wrap">
-    ${shead('01', 'Aurora', es ? 'Aurora es:' : 'Aurora is:')}
+    <div class="shead"><div><h2>${es ? 'Aurora es:' : 'Aurora is:'}</h2></div></div>
     <div class="pillars">
       <a class="pillar reveal" href="${U('research')}"><span class="n">01 /</span><h3>${esc(t('explore'))}</h3><p>${esc(t('exploreD'))}</p><span class="go">${esc(t('research'))} →</span></a>
       <a class="pillar reveal" href="${U('learn')}"><span class="n">02 /</span><h3>${esc(t('create'))}</h3><p>${esc(t('createD'))}</p><span class="go">${esc(t('learn'))} →</span></a>
@@ -201,7 +201,7 @@ home(){
   </div></section>
 
   <section class="section"><div class="wrap">
-    ${shead('02', t('notes'), es ? 'Bitácora auroréstica' : 'The Aurora logbook', `<a class="textlink" href="${U('notes')}">${esc(t('allNotes'))} →</a>`)}
+    ${shead('01', t('notes'), es ? 'Bitácora auroréstica' : 'The Aurora logbook', `<a class="textlink" href="${U('notes')}">${esc(t('allNotes'))} →</a>`)}
     <div class="latest">
       ${ph(A.homePhotos.big, es?'El equipo de Aurora':'The Aurora team', 'big reveal')}
       ${ns.slice(0,2).map(n => `<a class="note-teaser reveal" href="${U('notes')}#${esc(n.id)}"><span class="label">${esc(fmtDate(n.date))} · ${esc(L(A.noteCategories[n.category]))}</span><h3>${esc(L(n.title))}</h3><p>${esc(L(n.body))}</p></a>`).join('')}
@@ -211,17 +211,17 @@ home(){
   </div></section>
 
   <section class="section"><div class="wrap">
-    <div class="band soft reveal"><span class="label">03 — ${esc(t('learnTitle'))}</span>
+    <div class="band soft reveal"><span class="label">02 — ${esc(t('learnTitle'))}</span>
       <p class="soon">${esc(t('soon'))}</p><p class="muted" style="max-width:56ch;margin:0">${esc(t('learnDesc'))}</p></div>
   </div></section>
 
   <section class="section"><div class="wrap">
-    ${shead('04', t('people'), t('mindsTitle'), `<a class="textlink" href="${U('people')}">${esc(t('people'))} →</a>`)}
+    ${shead('03', t('people'), t('mindsTitle'), `<a class="textlink" href="${U('people')}">${esc(t('people'))} →</a>`)}
     ${teamGrid(true)}
   </div></section>
 
   <section class="section"><div class="wrap">
-    ${shead('05', es ? 'Espacios' : 'Spaces', es ? 'Espacios donde Aurora puede experimentar' : 'Spaces where Aurora can experiment')}
+    ${shead('04', es ? 'Espacios' : 'Spaces', es ? 'Espacios donde Aurora puede experimentar' : 'Spaces where Aurora can experiment')}
     <div class="spaces">${A.spaces.map(x => `<div class="space reveal"><span class="space-name">${esc(x.name)}</span><span class="muted">${esc(x.full)}</span></div>`).join('')}</div>
   </div></section>`;
 },

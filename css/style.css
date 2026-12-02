@@ -389,3 +389,8 @@ form.contact textarea{min-height:140px;resize:vertical}
 /* Correo y enlaces largos: que no se corten en móvil */
 .fgrid a,.fgrid li,form.contact a,.split a{overflow-wrap:anywhere}
 @media (max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* Inicio: menos espacio entre secciones */
+body[data-page="home"] .section{padding:clamp(36px,5vw,64px) 0}
+body[data-page="home"] .hero{padding:clamp(40px,6vw,80px) 0 clamp(36px,5vw,64px)}
+body[data-page="home"] .shead{margin-bottom:clamp(20px,3vw,32px)}

@@ -394,3 +394,9 @@ form.contact textarea{min-height:140px;resize:vertical}
 body[data-page="home"] .section{padding:clamp(36px,5vw,64px) 0}
 body[data-page="home"] .hero{padding:clamp(40px,6vw,80px) 0 clamp(36px,5vw,64px)}
 body[data-page="home"] .shead{margin-bottom:clamp(20px,3vw,32px)}
+
+/* Inicio: las cuatro integrantes en una misma fila */
+.people.team.four{grid-template-columns:repeat(4,minmax(0,230px))}
+@media (max-width:1000px){.people.team.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+@media (max-width:700px){.people.team.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.person{align-content:start}

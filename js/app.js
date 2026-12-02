@@ -153,6 +153,7 @@ const teamGrid = (cut) => {
   const cur = A.people.filter(p => p.group === 'current');
   const members = cur.filter(p => !p.founder), founders = cur.filter(p => p.founder);
   const card = p => personCard(p, cut);
+  if (cut) return `<div class="people team four">${members.concat(founders).map(card).join('')}</div>`;   // inicio: las 4 en una fila
   return `<div class="people team">${members.map(card).join('')}</div>
     ${founders.length ? `<div class="people team founders">${founders.map(card).join('')}</div>` : ''}`;
 };
@@ -287,7 +288,7 @@ research(){
     <h1>${es ? 'Lo que estamos explorando.' : 'What we are exploring.'}</h1>
   </div></section>
   <section><div class="wrap">
-    <div class="split block"><span class="label">01 — ${es?'Líneas activas':'Active lines'}</span>
+    <div class="split block"><span class="label">01 — ${es?'Líneas principales':'Main lines'}</span>
       <div class="areas">${act.map((a,i) => `<div class="area area-short reveal"><span class="label">${i===0 ? (es?'Eje central':'Core') : (es?'Rama':'Branch')}</span><h3>${esc(L(a.name))}</h3></div>`).join('')}</div></div>
     <div class="split block"><span class="label">02 — ${es?'Interés futuro':'Future interest'}</span>
       <div class="future">${fut.map(a => `<span>${esc(L(a.name))}</span>`).join('')}</div></div>

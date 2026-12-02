@@ -128,7 +128,7 @@ window.AURORA = {
       role: { en: "Student Researcher", es: "Estudiante investigadora" },
       photo: "img/web/loreto-a.jpg",
       cutout: "img/web/loreto-nbg.webp",
-      study: { en: "Bioinformatics student, Universidad de Chile", es: "Estudiante de Bioinformática, Universidad de Chile" },
+      study: { en: "Biotechnology student, Universidad de Chile", es: "Estudiante de Biotecnología, Universidad de Chile" },
       bio: { en: "", es: "" },     // EDITA
       linkedin: "",   // EDITA: enlace a su perfil de LinkedIn
     },

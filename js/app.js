@@ -120,7 +120,7 @@ function renderChrome(){
   f.innerHTML = `<div class="wrap">
     <div class="fgrid">
       <div><img class="logo-day" src="${base}img/aurora-logo.png" alt="Aurora Research" style="width:92px"><img class="logo-night" src="${base}img/aurora-logo-night.png" alt="Aurora Research" style="width:92px">
-        <p class="fname">${esc(A.site.name)}</p><p class="muted">${esc(L(A.site.slogan))}</p></div>
+        <p class="fname">${esc(A.site.name)}</p></div>
       <div><h4>${lang==='es'?'Explorar':'Explore'}</h4><ul>
         ${['about','research','learn','people','notes','pubs','contact'].map(k => `<li><a href="${U(k)}">${esc(t(k))}</a></li>`).join('')}
       </ul></div>
@@ -130,7 +130,7 @@ function renderChrome(){
         ${ext.map(([n,u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n} ↗</a></li>`).join('')}
       </ul></div>
     </div>
-    <div class="fbottom"><span>Independent Research Initiative — Est. ${A.site.founded}</span><span>© ${new Date().getFullYear()} Aurora Research Initiative</span></div>
+    <div class="fbottom"><span>${lang==='es'?'Iniciativa independiente de investigación':'Independent Research Initiative'}</span><span>© ${new Date().getFullYear()} Aurora Research Initiative</span></div>
   </div>`;
 }
 function applyTheme(){ document.documentElement.dataset.theme = theme; }
@@ -175,9 +175,8 @@ home(){
   <section class="hero"><div class="wrap hero-grid">
     <div>
       <span class="label">${esc(t('heroLabel'))}</span>
-      <h1>${es ? 'Materializando la curiosidad.' : 'Materializing curiosity.'}</h1>
+      <h1>${es ? 'Explorando el mundo de Soft Robotics' : 'Exploring the world of Soft Robotics'}</h1>
       <p class="lead">${esc(t('heroDesc'))}</p>
-      <div class="hero-tags">${(es ? ['Soft robotics','Aprendiendo haciendo','Curiosidad científica','Bioinspiración'] : ['Soft robotics','Learning by doing','Scientific curiosity','Bioinspiration']).map(x => `<span>${esc(x)}</span>`).join('')}</div>
     </div>
     <div class="hero-visual">
       <div class="aurora"><i></i><i></i></div>
@@ -222,7 +221,9 @@ home(){
 
   <section class="section"><div class="wrap">
     ${shead('04', es ? 'Espacios' : 'Spaces', es ? 'Espacios donde Aurora puede experimentar' : 'Spaces where Aurora can experiment', '', es ? 'Muchas gracias por su colaboración.' : 'Thank you so much for your collaboration.')}
-    <div class="spaces">${A.spaces.map(x => `<div class="space reveal"><span class="space-name">${esc(x.name)}</span><span class="muted">${esc(x.full)}</span></div>`).join('')}</div>
+    <div class="spaces">${A.spaces.map(x => x.url
+      ? `<a class="space reveal" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="space-name">${esc(x.name)} <span class="space-arrow">↗</span></span><span class="muted">${esc(x.full)}</span></a>`
+      : `<div class="space reveal"><span class="space-name">${esc(x.name)}</span><span class="muted">${esc(x.full)}</span></div>`).join('')}</div>
   </div></section>`;
 },
 
@@ -539,6 +540,37 @@ function reveal(){
   els.forEach(e => io.observe(e));
 }
 
+/* En párrafos, "robótica blanda" se muestra como "soft robotics" en serif con "soft" en cursiva.
+   En títulos, subtítulos y etiquetas se deja la tipografía original. */
+const RB = /(rob[oó]tica blanda|soft robotics)/gi, RB1 = /rob[oó]tica blanda|soft robotics/i;
+function serifize(root){
+  if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+    (RB1.test(n.nodeValue) && !n.parentElement.closest('script,style,.rb,textarea,option')) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  const toSoft = part => { const [w1, w2] = part.split(' '), cap = w => w[0] === w[0].toUpperCase();
+    return (cap(w1) ? 'Soft' : 'soft') + ' ' + (cap(w2) ? 'Robotics' : 'robotics'); };
+  nodes.forEach(n => {
+    // Títulos, subtítulos y etiquetas: solo se cambia el texto, con la tipografía original
+    const inPara = n.parentElement.closest('p,li,blockquote') && !n.parentElement.closest('h1,h2,h3,h4,h5,h6,.label,.hero-tags');
+    if (!inPara) { n.nodeValue = n.nodeValue.replace(RB, toSoft); return; }
+    const frag = document.createDocumentFragment();
+    n.nodeValue.split(RB).forEach((part, k) => {
+      if (k % 2) {
+        const span = document.createElement('span'); span.className = 'rb';
+        // "robótica blanda" se muestra como "soft robotics" (respetando mayúsculas)
+        const [w1, w2] = part.split(' ');
+        const cap = w => w[0] === w[0].toUpperCase();
+        const soft = cap(w1) ? 'Soft' : 'soft', rob = cap(w2) ? 'Robotics' : 'robotics';
+        const it = document.createElement('i'); it.textContent = soft;
+        span.append(it, ' ' + rob);
+        frag.appendChild(span);
+      } else if (part) frag.appendChild(document.createTextNode(part));
+    });
+    n.parentNode.replaceChild(frag, n);
+  });
+}
+
 function render(){
   document.documentElement.lang = lang;
   applyTheme();
@@ -546,6 +578,7 @@ function render(){
   const main = document.getElementById('app');
   main.innerHTML = (PAGES[page] || PAGES.home)();
   wire();
+  serifize(main); serifize(document.getElementById('site-footer'));
   reveal();
   if (location.hash){ const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
 }

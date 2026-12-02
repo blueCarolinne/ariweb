@@ -408,3 +408,38 @@ body[data-page="home"] .hero{padding:clamp(32px,5vw,64px) 0 clamp(22px,3.2vw,40p
 body[data-page="home"] .shead{margin-bottom:clamp(16px,2.4vw,26px)}
 body[data-page="home"] .shead .num{margin-bottom:8px}
 .page-head>.wrap{width:100%}
+
+/* "robótica blanda" en serif cursiva */
+.rb{font-family:"Bodoni Moda",Georgia,"Times New Roman",serif;font-style:normal;font-weight:400;letter-spacing:0;font-size:1em}
+h1 .rb,h2 .rb,h3 .rb{font-size:1.12em}
+
+/* Espacios del inicio como enlaces */
+a.space{text-decoration:none;transition:background-color .25s}
+a.space:hover .space-name{color:var(--accent)}
+.space-arrow{font-size:.55em;vertical-align:super;color:var(--muted)}
+.space-name{line-height:1.1}
+
+.rb i{font-style:italic}
+
+/* Etiquetas del inicio: Bodoni Moda cursiva, sin bordes, separadas por * */
+.hero-tags{gap:4px 0;margin-top:20px}
+.hero-tags span{border:0;border-radius:0;padding:0;font:italic 400 1.15rem/1.4 "Bodoni Moda",Georgia,"Times New Roman",serif;letter-spacing:0;color:var(--ink)}
+.hero-tags span+span::before{content:"*";font-style:normal;color:var(--muted);margin:0 .6em}
+.hero-tags span{color:var(--accent)}
+.hero-tags span{font-style:normal}
+.hero-tags span{font:500 .74rem/1.6 var(--mono);text-transform:uppercase;letter-spacing:.12em;font-style:normal}
+.hero-tags span+span::before{margin:0 .7em}
+.hero-tags{max-width:none}.hero-tags span{letter-spacing:.08em}.hero-tags span+span::before{margin:0 .55em}
+.hero-tags span{font-size:.66rem;letter-spacing:.06em}.hero-tags span+span::before{margin:0 .45em}
+
+/* Bloque "Muy pronto" del inicio: naranja pastel suave */
+.band.soft{background:#FFDDC2;color:var(--midnight)}
+.band.soft .label,.band.soft .muted{color:#7A5A44}
+:root[data-theme="night"] .band.soft{background:#3A2A22;color:#F6E6DA}
+:root[data-theme="night"] .band.soft .label,:root[data-theme="night"] .band.soft .muted{color:#D9B9A2}
+/* "Muy pronto": amarillo pastel */
+.band.soft{background:#FFF1B8}
+.band.soft .label,.band.soft .muted{color:#6E6237}
+:root[data-theme="night"] .band.soft{background:#353020;color:#F6F0D6}
+:root[data-theme="night"] .band.soft .label,:root[data-theme="night"] .band.soft .muted{color:#D8CC9C}
+.this-is p{font-family:"Bodoni Moda",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em}

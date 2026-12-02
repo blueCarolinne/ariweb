@@ -19,7 +19,6 @@ window.AURORA = {
     founded: 2026,
     city: "Santiago, Chile",
     email: "aurora.research.i@gmail.com",
-    slogan: { en: "Where science meets imagination.", es: "Donde la ciencia se encuentra con la imaginación." },
     // Solo enlaces externos reales. Deja vacío ("") lo que aún no exista.
     social: { github: "", instagram: "", linkedin: "" }
   },

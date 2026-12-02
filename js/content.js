@@ -126,8 +126,8 @@ window.AURORA = {
       group: "current",
       name: "Loreto García",
       role: { en: "Student Researcher", es: "Estudiante investigadora" },
-      photo: "img/web/loreto-a.jpg",
-      cutout: "img/web/loreto-nbg.webp",
+      photo: "img/web/lore-new.jpg",
+      cutout: "img/web/lore-new-nbg.webp",
       study: { en: "Biotechnology student, Universidad de Chile", es: "Estudiante de Biotecnología, Universidad de Chile" },
       bio: { en: "", es: "" },     // EDITA
       linkedin: "",   // EDITA: enlace a su perfil de LinkedIn
